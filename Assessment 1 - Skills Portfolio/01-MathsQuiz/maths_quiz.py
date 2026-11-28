@@ -1,3 +1,28 @@
+"""
+Exercise 1 - Maths Quiz
+
+A Tkinter quiz of ten addition/subtraction problems. The player chooses a
+difficulty level, gets two attempts per question (10 points on the first
+attempt, 5 on the second) and finishes with a score out of 100 and a grade.
+
+Extra features beyond the brief:
+- a countdown timer for every question (more time for harder levels)
+- a progress bar, running score and attempt counter during the quiz
+- an animated score ring, timing statistics and a review of every question
+- the best score for each difficulty level is saved to highScores.json
+- a styled interface with an Exit button on every screen
+
+The required function names in the brief (displayMenu, randomInt, ...) are
+camelCase, so camelCase is used consistently throughout this file.
+
+Acknowledgement: developed with assistance from Claude (Anthropic AI assistant).
+Prompts: "Build Exercise 1 (Maths Quiz) from the CodeLab II Skills Portfolio
+brief as a Python Tkinter application, with unit tests.", "Extend it with a
+progress bar, a question review and saved high scores." and "Give it a
+coloured, modern interface with an exit button and a countdown timer."
+"""
+
+# Standard library modules only - nothing extra needs installing.
 import json
 import random
 import time
@@ -5,6 +30,7 @@ import tkinter as tk
 from pathlib import Path
 from tkinter import messagebox, ttk
 
+# Quiz rules
 QUESTIONS_PER_QUIZ = 10
 FIRST_ATTEMPT_POINTS = 10
 SECOND_ATTEMPT_POINTS = 5
@@ -12,6 +38,7 @@ MAX_ATTEMPTS = 2
 MAX_SCORE = QUESTIONS_PER_QUIZ * FIRST_ATTEMPT_POINTS
 FEEDBACK_DELAY_MS = 1200  # how long "Correct!" etc. stays on screen
 
+# The best scores are saved in the same folder as this file.
 HIGH_SCORES_FILE = Path(__file__).resolve().parent / "highScores.json"
 
 # Level number -> (name, smallest value, largest value).
@@ -93,6 +120,7 @@ def gradeForScore(score):
     for boundary, grade in GRADE_BOUNDARIES:
         if score >= boundary:
             return grade
+    # No boundary was reached, so the score is a fail.
     return "F"
 
 
@@ -107,6 +135,7 @@ def scoreColour(score):
 
 def timerStage(secondsLeft, timeLimit):
     """Return 'Green', 'Amber' or 'Red' depending on how much time is left."""
+    # More than half the time left is green, more than a quarter is amber.
     fractionLeft = secondsLeft / timeLimit
     if fractionLeft > 0.5:
         return "Green"
@@ -132,8 +161,10 @@ def loadHighScores(filePath):
             scores = json.load(scoresFile)
     except (OSError, json.JSONDecodeError):
         return {}
+    # The file should hold a dictionary such as {"Easy": 80, "Moderate": 65}.
     if not isinstance(scores, dict):
         return {}
+    # Keep only whole-number scores and ignore anything else in the file.
     return {level: score for level, score in scores.items() if isinstance(score, int)}
 
 
@@ -144,6 +175,7 @@ def saveHighScores(filePath, scores):
 
 def updateHighScore(scores, levelName, score):
     """Store the score if it beats the best for that level. Returns True if it did."""
+    # -1 is used when a level has no record yet, so even a score of 0 counts.
     if score > scores.get(levelName, -1):
         scores[levelName] = score
         return True
