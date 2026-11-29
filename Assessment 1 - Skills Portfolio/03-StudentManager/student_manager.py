@@ -17,7 +17,7 @@ Extra features beyond the brief:
 
 Prompts: "Build Exercise 3 (Student Manager, including the extension problem)
 from the CodeLab II Skills Portfolio brief as a Python Tkinter application,
-with unit tests.", "Show the records in a sortable table with a live search
+with unit tests.",  "Show the records in a sortable table with a live search
 box and a grade summary." and "Give it a coloured, modern dashboard
 interface with an exit button and a grade chart."
 """

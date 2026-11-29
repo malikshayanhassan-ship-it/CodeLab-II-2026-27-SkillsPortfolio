@@ -14,7 +14,7 @@ Each app was tested by running it and checking its behaviour against the brief, 
 | 6 | Type letters (`abc`) as an answer | "Please enter a whole number", attempt **not** used up | Pass |
 | 7 | Press Submit again after a question is answered | Ignored – no double scoring | Pass |
 | 8 | Let the timer reach zero | "Time's up!", answer shown, 0 points | Pass |
-| 9 | Play a full quiz (mix of right, second-try, wrong and timed-out answers) | 10 questions, correct total (70), grade B, review lists all 10 | Pass |
+| 9 | Play a full quiz (mix of right, second-try, wrong and timed-out answers) | 10 questions, correct to tal (70), grade B, review lists all 10 | Pass |
 | 10 | Grade boundaries: 100, 90, 85, 70, 60, 50, 45, 0 | A+, A+, A, B, C, D, F, F | Pass |
 | 11 | Beat the high score, then score lower | First saves to `highScores.json`, second does not replace it | Pass |
 | 12 | Damaged or missing `highScores.json` | Quiz still starts with no high scores | Pass |
@@ -22,7 +22,7 @@ Each app was tested by running it and checking its behaviour against the brief, 
 
 ## 2. Joke Assistant
 
-| # | Test | Expected result | Result |
+| # | Test | Expected result | Result 
 |---|---|---|---|
 | 1 | Load `randomJokes.txt` | All 37 jokes loaded, each setup ends with `?` | Pass |
 | 2 | Line with a second `?` in the punchline | Split only at the first `?` | Pass |
@@ -42,11 +42,11 @@ Each app was tested by running it and checking its behaviour against the brief, 
 | 1 | Load `studentMarks.txt` | 10 students, class average 68.31% | Pass |
 | 2 | Totals for Jake Hobbs (10, 11, 10, exam 43) | Coursework 31, overall 74, 46.25%, grade D | Pass |
 | 3 | Grade boundaries: 70, 69.9, 60, 50, 40, 39.9 | A, B, B, C, D, F | Pass |
-| 4 | Option 1 – view all | Every record plus count and average | Pass |
+| 4 | Option 1 – view all | Every record plus count and averagee | Pass |
 | 5 | Option 2 with no student selected | Warning asking to select a student | Pass |
 | 6 | Option 3 / Option 4 | Alan Shearer (100%) / Gareth Southgate (32.5%), row highlighted | Pass |
 | 7 | Option 5 – sort by overall mark, descending | Alan Shearer first | Pass |
-| 8 | Click the Name heading twice | Sorts A–Z, then Z–A, with ▲/▼ arrow | Pass |
+| 8 | Click the Name heading twice | Sorts A–Z, then Z–A, with ▲/▼ ar row | Pass |
 | 9 | Search "ja" | Only Jake Hobbs shown | Pass |
 | 10 | Option 6 – add student 5555 | Added, file now starts with 11 | Pass |
 | 11 | Add a second student with number 5555 | Rejected: "already exists" | Pass |

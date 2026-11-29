@@ -88,5 +88,3 @@ The checks run on each app, and the problems testing found and how they were fix
 - All input is validated: student number 1000–9999 and unique, coursework 0–20, exam 0–100, name not empty and without commas
 - A damaged data file is reported with the line number of the problem instead of crashing
 
-## Acknowledgement
-These programs were developed with assistance from Claude (Anthropic AI assistant), as noted at the top of each source file, in line with the module's referencing requirements.
