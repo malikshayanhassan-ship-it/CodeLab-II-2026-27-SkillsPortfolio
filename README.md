@@ -24,6 +24,9 @@ Replace the folder and file name for the other two exercises. Each program reads
 
 **In VS Code:** open the repository folder, install the Python extension, open the `.py` file and press **Run Python File** (the ▶ button, top right).
 
+## Testing
+The checks run on each app, and the problems testing found and how they were fixed, are listed in [TESTING.md](TESTING.md).
+
 ## 1. Maths Quiz
 
 ![Maths Quiz menu](screenshots/maths_quiz_menu.png)
