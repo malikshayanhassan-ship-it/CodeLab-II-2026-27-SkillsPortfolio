@@ -74,6 +74,7 @@ class JokeDeck:
     """
 
     def __init__(self, jokes):
+        """Store the jokes; the deck is shuffled on the first deal."""
         if not jokes:
             raise ValueError("There are no jokes to choose from.")
         self.jokes = list(jokes)
@@ -82,6 +83,7 @@ class JokeDeck:
         self.round = 0
 
     def deal(self):
+        """Return the next joke, reshuffling once every joke has been told."""
         if not self.remaining:
             self.round += 1
             self.remaining = self.jokes[:]
@@ -95,6 +97,7 @@ class JokeDeck:
         return self.last_dealt
 
     def told_this_round(self):
+        """Return how many jokes have been dealt since the last reshuffle."""
         if self.round == 0:  # nothing has been dealt yet
             return 0
         return len(self.jokes) - len(self.remaining)
@@ -123,7 +126,9 @@ def apply_theme(root):
 
 
 class JokeAssistantApp:
+    """The joke assistant window and the actions behind its buttons."""
     def __init__(self, root, jokes):
+        """Set up the window, theme, widgets and keyboard shortcuts."""
         self.root = root
         self.deck = JokeDeck(jokes)
         self.total_jokes = len(jokes)
@@ -156,6 +161,7 @@ class JokeAssistantApp:
     # --- layout -----------------------------------------------------------
 
     def build_header(self):
+        """Build the header bar with the title and an Exit button."""
         header = tk.Frame(self.root, bg=HEADER, padx=20, pady=12)
         header.pack(fill="x")
         tk.Label(header, text="alexa", font=(FONT, 18, "bold"), fg=CYAN,
@@ -166,6 +172,7 @@ class JokeAssistantApp:
                    command=self.root.destroy).pack(side="right")
 
     def build_ring(self, parent):
+        """Create the light ring canvas and the status line beneath it."""
         self.ring_size = int(110 * self.scale)
         self.ring = tk.Canvas(parent, width=self.ring_size, height=self.ring_size,
                               bg=BG, highlightthickness=0)
@@ -176,6 +183,7 @@ class JokeAssistantApp:
         self.status_label.pack(pady=(6, 12))
 
     def build_speech_card(self, parent):
+        """Create the card that shows the setup and the punchline."""
         card = tk.Frame(parent, bg=CARD, padx=25, pady=18)
         card.pack(fill="x")
         # A fixed width (in characters) stops the window resizing for every joke.
@@ -191,6 +199,7 @@ class JokeAssistantApp:
         self.punchline_label.pack(fill="x")
 
     def build_buttons(self, parent):
+        """Create the four buttons required by the brief."""
         buttons = tk.Frame(parent, bg=BG)
         buttons.pack(pady=(16, 0))
         self.tell_button = ttk.Button(buttons, text="Alexa tell me a Joke", width=22,
@@ -210,6 +219,7 @@ class JokeAssistantApp:
         self.quit_button.grid(row=1, column=1, padx=5, pady=5)
 
     def build_progress(self, parent):
+        """Create the jokes-heard counter, progress bar and shortcut hint."""
         self.progress_label = tk.Label(parent, text=f"Jokes heard: 0 of {self.total_jokes}",
                                        font=(FONT, 10), fg=MUTED, bg=BG)
         self.progress_label.pack(pady=(16, 4))
@@ -251,6 +261,7 @@ class JokeAssistantApp:
     # --- actions ----------------------------------------------------------
 
     def set_joke_buttons(self, state):
+        """Enable or disable the three joke buttons together."""
         for button in (self.tell_button, self.next_button, self.punchline_button):
             button.config(state=state)
 
@@ -272,6 +283,7 @@ class JokeAssistantApp:
         self.spin(90, self.thinking_ms // FRAME_MS)
 
     def reveal_setup(self):
+        """Light the ring, show the joke's setup and update the progress bar."""
         self.thinking = False
         self.draw_ring("speaking")
         setup, _ = self.current_joke
@@ -286,6 +298,7 @@ class JokeAssistantApp:
                                         f"{self.jokes_told} told in total")
 
     def show_punchline(self):
+        """Show the punchline of the current joke."""
         if self.current_joke is None or self.thinking:
             return
         _, punchline = self.current_joke
@@ -295,6 +308,7 @@ class JokeAssistantApp:
 
 
 def main():
+    """Load the jokes, show an error if that fails, otherwise open the window."""
     root = tk.Tk()
     try:
         jokes = load_jokes(JOKES_FILE)

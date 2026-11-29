@@ -169,6 +169,7 @@ def loadHighScores(filePath):
 
 
 def saveHighScores(filePath, scores):
+    """Write the best score for each level to the JSON file."""
     with open(filePath, "w", encoding="utf-8") as scoresFile:
         json.dump(scores, scoresFile, indent=2)
 
@@ -226,6 +227,7 @@ class MathsQuizApp:
     inside one container frame, which is cleared before the next screen."""
 
     def __init__(self, root, highScoresFile=HIGH_SCORES_FILE):
+        """Set up the window, theme, quiz state and the first screen."""
         self.root = root
         self.root.title("Maths Quiz")
         self.root.resizable(False, False)
@@ -268,6 +270,7 @@ class MathsQuizApp:
     # --- shared helpers ---------------------------------------------------
 
     def buildHeader(self):
+        """Build the header bar with the title and the Exit / Main Menu buttons."""
         header = tk.Frame(self.root, bg=HEADER, padx=20, pady=12)
         header.pack(fill="x")
         tk.Label(header, text="Maths Quiz", font=(FONT, 17, "bold"),
@@ -280,12 +283,14 @@ class MathsQuizApp:
                                      command=self.confirmMainMenu)
 
     def card(self, **packOptions):
+        """Create a white card frame inside the container and return it."""
         frame = tk.Frame(self.container, bg=CARD, padx=25, pady=20, highlightthickness=1,
                          highlightbackground=BORDER, highlightcolor=BORDER)
         frame.pack(fill="x", **packOptions)
         return frame
 
     def cancelJobs(self):
+        """Cancel any scheduled timer, next-question or animation callbacks."""
         for jobName in ("timerJob", "nextJob", "ringJob"):
             job = getattr(self, jobName)
             if job is not None:
@@ -293,17 +298,20 @@ class MathsQuizApp:
                 setattr(self, jobName, None)
 
     def clearScreen(self):
+        """Stop scheduled callbacks and remove every widget from the screen."""
         self.cancelJobs()
         for widget in self.container.winfo_children():
             widget.destroy()
 
     def exitApp(self):
+        """Close the app, asking first if a quiz is in progress."""
         if self.inQuiz and not messagebox.askyesno(
                 "Exit", "Exit now? Your progress in this quiz will be lost."):
             return
         self.root.destroy()
 
     def confirmMainMenu(self):
+        """Return to the difficulty menu once the player confirms."""
         if messagebox.askyesno("Main menu", "Leave this quiz and go back to the menu?"):
             self.displayMenu()
 
@@ -332,6 +340,7 @@ class MathsQuizApp:
                       "•  0 points if both tries are wrong or the time runs out").pack(anchor="w")
 
     def buildLevelCard(self, level, name, digits):
+        """Build one difficulty card with its rules, best score and Start button."""
         card = tk.Frame(self.container, bg=CARD, highlightthickness=1,
                         highlightbackground=BORDER, highlightcolor=BORDER)
         card.pack(fill="x", pady=5)
@@ -356,6 +365,7 @@ class MathsQuizApp:
     # --- quiz -------------------------------------------------------------
 
     def startQuiz(self, level):
+        """Reset the score and history for a new quiz at the chosen level."""
         self.level = level
         self.score = 0
         self.questionNumber = 0
@@ -439,6 +449,7 @@ class MathsQuizApp:
     # --- timer ------------------------------------------------------------
 
     def startTimer(self):
+        """Start the countdown for the current question."""
         self.questionStart = time.monotonic()
         self.timeLeft = TIME_LIMITS[self.level]
         self.updateTimerDisplay()
@@ -457,11 +468,13 @@ class MathsQuizApp:
             self.timerJob = self.root.after(1000, self.tick)
 
     def updateTimerDisplay(self):
+        """Update the seconds label and the coloured timer bar."""
         stage = timerStage(self.timeLeft, TIME_LIMITS[self.level])
         self.timerLabel.config(text=f"{self.timeLeft}s", fg=TIMER_COLOURS[stage])
         self.timerBar.config(value=self.timeLeft, style=f"{stage}.Horizontal.TProgressbar")
 
     def timeUp(self):
+        """End the question with no points when the countdown reaches zero."""
         self.finishQuestion(0, f"Time's up! The answer was {self.correctAnswer}.", DANGER)
 
     # --- answering --------------------------------------------------------
@@ -566,6 +579,7 @@ class MathsQuizApp:
             self.ringJob = None
 
     def drawScoreRing(self, canvas, size, score):
+        """Draw a grey track with a coloured arc showing the score."""
         canvas.delete("all")
         width = 14 * self.scale
         pad = width
@@ -581,6 +595,7 @@ class MathsQuizApp:
                            font=(FONT, 9), fill=MUTED)
 
     def displayStats(self, parent):
+        """Show how many answers were right first time and how long the quiz took."""
         totalSeconds = sum(entry[4] for entry in self.history)
         firstTime = sum(1 for entry in self.history if entry[3] == FIRST_ATTEMPT_POINTS)
         stats = [
@@ -617,6 +632,7 @@ class MathsQuizApp:
 
 
 def main():
+    """Create the window and start the Tkinter event loop."""
     root = tk.Tk()
     MathsQuizApp(root)
     root.mainloop()

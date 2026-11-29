@@ -70,6 +70,7 @@ GRADE_COLOURS = {"A": "#16A34A", "B": "#0D9488", "C": "#2563EB", "D": "#D97706",
 # ---------------------------------------------------------------------------
 
 def calculate_grade(percentage):
+    """Convert a percentage into a grade letter (A, B, C, D or F)."""
     for boundary, grade in GRADE_BOUNDARIES:
         if percentage >= boundary:
             return grade
@@ -78,6 +79,7 @@ def calculate_grade(percentage):
 
 @dataclass
 class Student:
+    """One student's record: number, name, three coursework marks and exam mark."""
     code: int
     name: str
     coursework: list
@@ -87,21 +89,26 @@ class Student:
     # out of step with the marks after an update.
     @property
     def coursework_total(self):
+        """Sum of the three coursework marks (out of 60)."""
         return sum(self.coursework)
 
     @property
     def overall_total(self):
+        """Coursework total plus exam mark (out of 160)."""
         return self.coursework_total + self.exam
 
     @property
     def percentage(self):
+        """Overall total as a percentage of the 160 marks available."""
         return self.overall_total / TOTAL_MAX * 100
 
     @property
     def grade(self):
+        """Grade letter worked out from the percentage."""
         return calculate_grade(self.percentage)
 
     def to_file_line(self):
+        """Return the record in the comma-separated format of studentMarks.txt."""
         marks = ",".join(str(mark) for mark in self.coursework + [self.exam])
         return f"{self.code},{self.name},{marks}"
 
@@ -165,6 +172,7 @@ def load_students(file_path):
 
 
 def save_students(file_path, students):
+    """Write the student count and every record back to the data file."""
     with open(file_path, "w", encoding="utf-8") as data_file:
         data_file.write(f"{len(students)}\n")
         for student in students:
@@ -172,6 +180,7 @@ def save_students(file_path, students):
 
 
 def format_student(student):
+    """Return one student's results as lines of text for the details panel."""
     return (
         f"Name:              {student.name}\n"
         f"Student number:    {student.code}\n"
@@ -199,10 +208,12 @@ def grade_distribution(students):
 
 
 def find_highest(students):
+    """Return the student with the highest overall total, or None if empty."""
     return max(students, key=lambda student: student.overall_total, default=None)
 
 
 def find_lowest(students):
+    """Return the student with the lowest overall total, or None if empty."""
     return min(students, key=lambda student: student.overall_total, default=None)
 
 
@@ -268,6 +279,7 @@ def apply_theme(root):
 
 
 def styled_entry(parent, **options):
+    """Create a flat text box that matches the app's colour scheme."""
     return tk.Entry(parent, relief="flat", bg="#F8FAFC", font=(FONT, 10),
                     highlightthickness=1, highlightbackground="#CBD5E1",
                     highlightcolor=PRIMARY, **options)
@@ -280,6 +292,7 @@ class StudentForm(tk.Toplevel):
               "Coursework 3", "Exam"]
 
     def __init__(self, parent, title, on_save, existing_codes, student=None):
+        """Build the form, filling it in when an existing student is updated."""
         super().__init__(parent)
         self.title(title)
         self.resizable(False, False)
@@ -329,6 +342,7 @@ class StudentForm(tk.Toplevel):
         self.entries["Name" if self.editing else "Student number"].focus_set()
 
     def save(self):
+        """Validate the form and pass the new or updated student back to the app."""
         try:
             code = int(self.entries["Student number"].get())
             coursework = [int(self.entries[f"Coursework {n}"].get()) for n in (1, 2, 3)]
@@ -356,6 +370,7 @@ class StudentForm(tk.Toplevel):
 
 class StudentManagerApp:
     # Table columns: (id, heading, widest expected text, sort option used when clicked)
+    """The main window: the menu options and everything they display."""
     COLUMNS = [
         ("code", "Number", "9999", "Student number"),
         ("name", "Name", "Gareth Southgate-Smith", "Name"),
@@ -366,6 +381,7 @@ class StudentManagerApp:
     ]
 
     def __init__(self, root, students, data_file):
+        """Build the whole window and show the loaded students."""
         self.root = root
         self.students = students
         self.data_file = data_file
@@ -408,6 +424,7 @@ class StudentManagerApp:
     # --- layout -----------------------------------------------------------
 
     def build_header(self):
+        """Build the header bar with the title and an Exit button."""
         header = tk.Frame(self.root, bg=HEADER, padx=20, pady=12)
         header.pack(fill="x")
         tk.Label(header, text="Student Manager", font=(FONT, 18, "bold"), fg="white",
@@ -418,6 +435,7 @@ class StudentManagerApp:
                    command=self.root.destroy).pack(side="right")
 
     def build_sidebar(self, parent):
+        """Build the sidebar with the eight menu options from the brief."""
         sidebar = tk.Frame(parent, bg=SIDEBAR, padx=10, pady=16)
         sidebar.pack(side="left", fill="y")
 
@@ -446,6 +464,7 @@ class StudentManagerApp:
                  font=(FONT, 9), fg="#64748B", bg=SIDEBAR).pack(side="bottom", anchor="w", padx=8)
 
     def build_stat_cards(self, parent):
+        """Build the four summary cards along the top."""
         row = tk.Frame(parent, bg=BG)
         row.grid(row=0, column=0, columnspan=2, sticky="ew")
         cards = [("Students", "#4F46E5"), ("Class average", "#7C3AED"),
@@ -467,6 +486,7 @@ class StudentManagerApp:
             self.stat_labels.append((value, detail))
 
     def build_toolbar(self, parent):
+        """Build the search box and the sort controls."""
         bar = tk.Frame(parent, bg=CARD, padx=12, pady=9, highlightbackground=BORDER, highlightcolor=BORDER,
                        highlightthickness=1)
         bar.grid(row=1, column=0, columnspan=2, sticky="ew", pady=12)
@@ -493,6 +513,7 @@ class StudentManagerApp:
                  bg=CARD).pack(side="right", padx=(0, 8))
 
     def build_table(self, parent):
+        """Build the student table with clickable headings for sorting."""
         frame = tk.Frame(parent, bg=CARD, highlightbackground=BORDER, highlightcolor=BORDER, highlightthickness=1)
         frame.grid(row=2, column=0, sticky="nsew")
 
@@ -518,6 +539,7 @@ class StudentManagerApp:
         self.table.bind("<Return>", lambda event: self.view_individual())
 
     def build_side_panel(self, parent):
+        """Build the details panel and the grade chart beside the table."""
         panel = tk.Frame(parent, bg=BG)
         panel.grid(row=2, column=1, sticky="ns", padx=(12, 0))
 
@@ -565,6 +587,7 @@ class StudentManagerApp:
         self.update_dashboard(len(shown))
 
     def update_dashboard(self, shown_count):
+        """Refresh the summary cards and the grade chart."""
         count, average = class_summary(self.students)
         highest, lowest = find_highest(self.students), find_lowest(self.students)
         values = [
@@ -602,12 +625,14 @@ class StudentManagerApp:
                                anchor="w", font=(FONT, 10, "bold"), fill=TEXT)
 
     def show_output(self, title, body):
+        """Replace the text in the details panel."""
         self.output.config(state="normal")
         self.output.delete("1.0", tk.END)
         self.output.insert(tk.END, f"{title}\n{'=' * len(title)}\n\n{body}\n")
         self.output.config(state="disabled")
 
     def summary_text(self, students):
+        """Return the class size, average and grade breakdown as text."""
         count, average = class_summary(students)
         grades = "  ".join(f"{grade}:{number}"
                            for grade, number in grade_distribution(students).items())
@@ -616,6 +641,7 @@ class StudentManagerApp:
                 f"Grades: {grades}")
 
     def show_students(self, title, students):
+        """Show several student records followed by the class summary."""
         records = "\n\n".join(format_student(student) for student in students)
         self.show_output(title, f"{records}\n\n{'-' * 34}\n{self.summary_text(students)}")
 
@@ -637,6 +663,7 @@ class StudentManagerApp:
         self.table.see(str(student.code))
 
     def save_changes(self):
+        """Save the students to the file, showing an error if that fails."""
         try:
             save_students(self.data_file, self.students)
         except OSError as error:
@@ -645,27 +672,32 @@ class StudentManagerApp:
     # --- menu options -----------------------------------------------------
 
     def view_all(self):
+        """Menu option 1: show every student record and the class summary."""
         self.search_text.set("")
         self.show_students("All student records", self.students)
 
     def view_individual(self):
+        """Menu option 2: show the student selected in the table."""
         student = self.selected_student()
         if student:
             self.show_output("Student record", format_student(student))
 
     def show_highest(self):
+        """Menu option 3: show the student with the highest total."""
         student = find_highest(self.students)
         if student:
             self.highlight(student)
             self.show_output("Highest total score", format_student(student))
 
     def show_lowest(self):
+        """Menu option 4: show the student with the lowest total."""
         student = find_lowest(self.students)
         if student:
             self.highlight(student)
             self.show_output("Lowest total score", format_student(student))
 
     def sort_records(self):
+        """Menu option 5: sort the table by the chosen field and order."""
         self.sort_by = self.sort_choice.get()
         self.descending = self.order_choice.get() == "Descending"
         # Show the arrow on the first column that sorts this way.
@@ -688,10 +720,12 @@ class StudentManagerApp:
         self.refresh_table()
 
     def add_student(self):
+        """Menu option 6: open the form for a new student."""
         existing_codes = {student.code for student in self.students}
         StudentForm(self.root, "Add student", self.on_student_added, existing_codes)
 
     def on_student_added(self, student):
+        """Add the new student, save the file and show their record."""
         self.students.append(student)
         self.save_changes()
         self.refresh_table()
@@ -699,6 +733,7 @@ class StudentManagerApp:
         self.show_output("Student added", format_student(student))
 
     def delete_student(self):
+        """Menu option 7: delete the selected student after confirming."""
         student = self.selected_student()
         if student is None:
             return
@@ -712,6 +747,7 @@ class StudentManagerApp:
         self.show_output("Student deleted", f"{student.name} ({student.code})\nwas removed.")
 
     def update_student(self):
+        """Menu option 8: open the form filled in with the selected student."""
         student = self.selected_student()
         if student:
             StudentForm(self.root, "Update student", self.on_student_updated,
@@ -719,6 +755,7 @@ class StudentManagerApp:
 
     def on_student_updated(self, updated):
         # Replace the record that has the same student number.
+        """Replace the student's record, save the file and show it."""
         for index, student in enumerate(self.students):
             if student.code == updated.code:
                 self.students[index] = updated
@@ -730,6 +767,7 @@ class StudentManagerApp:
 
 
 def main():
+    """Load the student file, show an error if that fails, otherwise open the window."""
     root = tk.Tk()
     try:
         students = load_students(DATA_FILE)
