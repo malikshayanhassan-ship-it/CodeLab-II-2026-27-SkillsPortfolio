@@ -614,3 +614,13 @@ class MathsQuizApp:
             review.insert(tk.END, f"{number:>2}. {problem:>11} = {answer:<6} "
                                   f"you: {givenText:<13} +{points:<3} {seconds:4.1f}s\n")
         review.config(state="disabled")
+
+
+def main():
+    root = tk.Tk()
+    MathsQuizApp(root)
+    root.mainloop()
+
+
+if __name__ == "__main__":
+    main()
