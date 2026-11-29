@@ -11,7 +11,6 @@ Extra features beyond the brief:
 - keyboard shortcuts: Space = new joke, P = punchline, Esc = quit
 - a dark, styled interface with an Exit button
 
-Acknowledgement: developed with assistance from Claude (Anthropic AI assistant).
 Prompts: "Build Exercise 2 (Alexa tell me a Joke) from the CodeLab II Skills
 Portfolio brief as a Python Tkinter application, with unit tests.", "Deal the
 jokes like a shuffled deck and add a counter and keyboard shortcuts." and

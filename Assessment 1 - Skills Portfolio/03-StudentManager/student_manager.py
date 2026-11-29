@@ -15,7 +15,6 @@ Extra features beyond the brief:
 - a live search box that filters by name or student number as you type
 - a styled interface with a sidebar menu and an Exit button
 
-Acknowledgement: developed with assistance from Claude (Anthropic AI assistant).
 Prompts: "Build Exercise 3 (Student Manager, including the extension problem)
 from the CodeLab II Skills Portfolio brief as a Python Tkinter application,
 with unit tests.", "Show the records in a sortable table with a live search

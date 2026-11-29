@@ -15,7 +15,6 @@ Extra features beyond the brief:
 The required function names in the brief (displayMenu, randomInt, ...) are
 camelCase, so camelCase is used consistently throughout this file.
 
-Acknowledgement: developed with assistance from Claude (Anthropic AI assistant).
 Prompts: "Build Exercise 1 (Maths Quiz) from the CodeLab II Skills Portfolio
 brief as a Python Tkinter application, with unit tests.", "Extend it with a
 progress bar, a question review and saved high scores." and "Give it a
