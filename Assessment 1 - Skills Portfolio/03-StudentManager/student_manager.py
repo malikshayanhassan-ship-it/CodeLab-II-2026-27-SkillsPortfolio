@@ -727,3 +727,21 @@ class StudentManagerApp:
         self.refresh_table()
         self.highlight(updated)
         self.show_output("Student updated", format_student(updated))
+
+
+def main():
+    root = tk.Tk()
+    try:
+        students = load_students(DATA_FILE)
+    except (OSError, ValueError) as error:
+        root.withdraw()
+        messagebox.showerror("Could not load data", f"{DATA_FILE.name}:\n{error}")
+        root.destroy()
+        return
+
+    StudentManagerApp(root, students, DATA_FILE)
+    root.mainloop()
+
+
+if __name__ == "__main__":
+    main()
