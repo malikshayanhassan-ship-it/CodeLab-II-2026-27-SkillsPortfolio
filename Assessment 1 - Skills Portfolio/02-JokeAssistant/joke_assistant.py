@@ -292,3 +292,27 @@ class JokeAssistantApp:
         self.punchline_label.config(text=punchline)
         self.punchline_button.config(state=tk.DISABLED)
         self.status_label.config(text="Ba dum tss!", fg=PURPLE)
+
+
+def main():
+    root = tk.Tk()
+    try:
+        jokes = load_jokes(JOKES_FILE)
+    except OSError as error:
+        root.withdraw()
+        messagebox.showerror("Jokes not found", f"Could not open {JOKES_FILE.name}:\n{error}")
+        root.destroy()
+        return
+
+    if not jokes:
+        root.withdraw()
+        messagebox.showerror("No jokes", f"{JOKES_FILE.name} does not contain any jokes.")
+        root.destroy()
+        return
+
+    JokeAssistantApp(root, jokes)
+    root.mainloop()
+
+
+if __name__ == "__main__":
+    main()
