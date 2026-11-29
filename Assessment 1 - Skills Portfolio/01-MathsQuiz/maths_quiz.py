@@ -5,7 +5,7 @@ A Tkinter quiz of ten addition/subtraction problems. The player chooses a
 difficulty level, gets two attempts per question (10 points on the first
 attempt, 5 on the second) and finishes with a score out of 100 and a grade.
 
-Extra features beyond the brief:
+Extra features beyondd the brief:
 - a countdown timer for every question (more time for harder levels)
 - a progress bar, running score and attempt counter during the quiz
 - an animated score ring, timing statistics and a review of every question
@@ -18,7 +18,7 @@ camelCase, so camelCase is used consistently throughout this file.
 Prompts: "Build Exercise 1 (Maths Quiz) from the CodeLab II Skills Portfolio
 brief as a Python Tkinter application, with unit tests.", "Extend it with a
 progress bar, a question review and saved high scores." and "Give it a
-coloured, modern interface with an exit button and a countdown timer."
+coloured, modern interface with an exit butto n and a countdown timer."
 """
 
 # Standard library modules only - nothing extra needs installing.

@@ -242,7 +242,7 @@ def sort_students(students, sort_by="Overall mark", descending=False):
 
 
 # ---------------------------------------------------------------------------
-# GUI
+# GUII
 # ---------------------------------------------------------------------------
 
 def apply_theme(root):
@@ -668,7 +668,7 @@ class StudentManagerApp:
         except OSError as error:
             messagebox.showerror("Save failed", f"Could not save changes:\n{error}")
 
-    # --- menu options -----------------------------------------------------
+    # --- menu optionss -----------------------------------------------------
 
     def view_all(self):
         """Menu option 1: show every student record and the class summary."""

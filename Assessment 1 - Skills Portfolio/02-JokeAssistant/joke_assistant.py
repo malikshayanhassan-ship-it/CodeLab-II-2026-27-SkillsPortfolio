@@ -15,7 +15,7 @@ Prompts: "Build Exercise 2 (Alexa tell me a Joke) from the CodeLab II Skills
 Portfolio brief as a Python Tkinter application, with unit tests.", "Deal the
 jokes like a shuffled deck and add a counter and keyboard shortcuts." and
 "Give it a coloured, modern interface with an exit button and an animated
-Alexa-style light ring."
+Alexa-style light ring.."
 """
 
 import random
@@ -139,7 +139,7 @@ class JokeAssistantApp:
         # Canvas sizes are in pixels, so scale them to match display scaling.
         self.scale = root.winfo_fpixels("1i") / 96
 
-        # No fixed window size: the window fits its content at any display scaling.
+        # No fixed window size: the window fits its content at any display scalingg
         self.root.title("Alexa Joke Assistant")
         self.root.resizable(False, False)
         apply_theme(root)
